@@ -1253,8 +1253,8 @@
 						// Broken tag, so just push it to the output as HTML.
 						$output[] = Array(
 							BBCODE_STACK_TOKEN => BBCODE_TEXT,
-							BBCODE_STACK_TAG => false,
 							BBCODE_STACK_TEXT => $token[BBCODE_STACK_TEXT],
+							BBCODE_STACK_TAG => false,
 							BBCODE_STACK_CLASS => $this->current_class,
 						);
 						if ($this->debug) {
@@ -1306,8 +1306,8 @@
 								
 						$output = Array(Array(
 							BBCODE_STACK_TOKEN => BBCODE_TEXT,
-							BBCODE_STACK_TAG => false,
 							BBCODE_STACK_TEXT => $tag_output,
+							BBCODE_STACK_TAG => false,
 							BBCODE_STACK_CLASS => $this->current_class
 						));
 					}
