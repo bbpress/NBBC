@@ -608,7 +608,7 @@
 		}
 
 		/**
-		 * @param array<int,string> $match
+		 * @param array<array-key,string> $match
 		 * @return string
 		 */
 		function _UnHTMLEncode_chr_callback($match) {
@@ -616,7 +616,7 @@
 		}
 
 		/**
-		 * @param array<int,string> $match
+		 * @param array<array-key,string> $match
 		 * @return string
 		 */
 		function _UnHTMLEncode_chr_hexdec_callback($match) {

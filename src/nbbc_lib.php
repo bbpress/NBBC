@@ -408,6 +408,16 @@
 		//-----------------------------------------------------------------------------
 		//  Standard library of BBCode formatting routines.
 
+		/**
+		 * @param BBCodeTag $params
+		 * @param string $key
+		 * @return string
+		 */
+		private function GetTagParam($params, $key) {
+			$value = $params[$key] ?? null;
+			return is_string($value) ? $value : '';
+		}
+
 		// Format a [url] tag by producing an <a>...</a> element.
 		// The URL only allows http, https, mailto, and ftp protocols for safety.
 		/**
@@ -428,8 +438,10 @@
 			if ($bbcode->IsValidURL($url)) {
 				if ($bbcode->debug)
 					print "ISVALIDURL<br />";
-				if ($bbcode->url_targetable !== false && isset($params['target']))
-					$target = " target=\"" . htmlspecialchars($params['target']) . "\"";
+				if ($bbcode->url_targetable !== false && isset($params['target'])) {
+					$target_param = $this->GetTagParam($params, 'target');
+					$target = " target=\"" . htmlspecialchars($target_param) . "\"";
+				}
 				else $target = "";
 				if ($bbcode->url_target !== false)
 					if (!($bbcode->url_targetable === 'override' && isset($params['target'])))
@@ -549,7 +561,7 @@
 			$name = $bbcode->Wikify($default);
 			if ($action == BBCODE_CHECK)
 				return strlen($name) > 0;
-			$title = isset($params['title']) ? trim($params['title']) : '';
+			$title = trim($this->GetTagParam($params, 'title'));
 			if (strlen($title) <= 0) $title = trim($default);
 			return "<a href=\"{$bbcode->wiki_url}$name\" class=\"bbcode_wiki\">"
 				. htmlspecialchars($title) . "</a>";
@@ -637,14 +649,18 @@
 			if ($action == BBCODE_CHECK) return true;
 
 			if (isset($params['name'])) {
-				$title = htmlspecialchars(trim($params['name'])) . " wrote";
-				if (isset($params['date']))
-					$title .= " on " . htmlspecialchars(trim($params['date']));
+				$name_param = $this->GetTagParam($params, 'name');
+				$title = htmlspecialchars(trim($name_param)) . " wrote";
+				if (isset($params['date'])) {
+					$date_param = $this->GetTagParam($params, 'date');
+					$title .= " on " . htmlspecialchars(trim($date_param));
+				}
 				$title .= ":";
 				if (isset($params['url'])) {
-					$url = trim($params['url']);
+					$url_param = $this->GetTagParam($params, 'url');
+					$url = trim($url_param);
 					if ($bbcode->IsValidURL($url))
-						$title = "<a href=\"" . htmlspecialchars($params['url']) . "\">" . $title . "</a>";
+						$title = "<a href=\"" . htmlspecialchars($url_param) . "\">" . $title . "</a>";
 				}
 			}
 			else if (!is_string($default))

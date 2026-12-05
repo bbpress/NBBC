@@ -166,9 +166,9 @@
 
 			$input = preg_split($this->pat_main, $string, -1, PREG_SPLIT_DELIM_CAPTURE);
 			if (false === $input) {
-				$message = function_exists('preg_last_error_msg')
-					? preg_last_error_msg()
-					: 'PCRE error ' . preg_last_error();
+				$message = function_exists('preg_last_error_msg') ? preg_last_error_msg() : null;
+				if (!is_string($message))
+					$message = 'PCRE error ' . preg_last_error();
 				throw new RuntimeException('Unable to lex BBCode: ' . $message);
 			}
 			$this->input = $input;
